@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Restaurant Bill</title>
+
+<link rel="stylesheet"
+href="style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Restaurant Bill System</h1>
+
+<!-- TABLE SELECT -->
+
+<div class="table-select">
+
+<label>Select Table :</label>
+
+<select id="tableNumber">
+
+<option value="1">Table 1</option>
+<option value="2">Table 2</option>
+<option value="3">Table 3</option>
+<option value="4">Table 4</option>
+<option value="5">Table 5</option>
+<option value="6">Table 6</option>
+<option value="7">Table 7</option>
+<option value="8">Table 8</option>
+<option value="9">Table 9</option>
+
+</select>
+
+</div>
+
+<!-- MENU BUTTON -->
+
+<button class="menu-btn"
+onclick="toggleMenu()">
+
+Select Menu
+
+</button>
+
+<!-- MENU BOX -->
+
+<div class="menu-box"
+id="menuBox">
+
+<!-- DOSA -->
+
+<details>
+
+<summary>Dosa Menu</summary>
+
+<div class="menu-item"
+onclick="addDirectItem('Masala Dosa',100)">
+<h3>Masala Dosa</h3>
+<p>₹100</p>
+</div>
+
+<div class="menu-item"
+onclick="addDirectItem('Butter Masala Dosa',110)">
+<h3>Butter Masala Dosa</h3>
+<p>₹110</p>
+</div>
+
+<div class="menu-item"
+onclick="addDirectItem('Paneer Masala Dosa',120)">
+<h3>Paneer Masala Dosa</h3>
+<p>₹120</p>
+</div>
+
+<div class="menu-item"
+onclick="addDirectItem('Cheese Masala Dosa',130)">
+<h3>Cheese Masala Dosa</h3>
+<p>₹130</p>
+</div>
+
+<div class="menu-item"
+onclick="addDirectItem('Paneer Cheese Masala Dosa',130)">
+<h3>Paneer Cheese Masala Dosa</h3>
+<p>₹130</p>
+</div>
+
+<div class="menu-item"
+onclick="addDirectItem('Jini Roll Dosa',150)">
+<h3>Jini Roll Dosa</h3>
+<p>₹150</p>
+</div>
+
+<div class="menu-item"
+onclick="addDirectItem('Raja Rani',150)">
+<h3>Raja Rani</h3>
+<p>₹150</p>
+</div>
+
+<div class="menu-item"
+onclick="addDirectItem('Cheese Tomato Dosa',150)">
+<h3>Cheese Tomato Dosa</h3>
+<p>₹150</p>
+</div>
+
+<div class="menu-item"
+onclick="addDirectItem('Palak Paneer Dosa',150)">
+<h3>Palak Paneer Dosa</h3>
+<p>₹150</p>
+</div>
+
+<div class="menu-item"
+onclick="addDirectItem('Cheese Palak Paneer Dosa',170)">
+<h3>Cheese Palak Paneer Dosa</h3>
+<p>₹170</p>
+</div>
+
+<div class="menu-item"
+onclick="addDirectItem('American Chopsuey Dosa',200)">
+<h3>American Chopsuey Dosa</h3>
+<p>₹200</p>
+</div>
+
+<div class="menu-item"
+onclick="addDirectItem('Italian Chopsuey Dosa',200)">
+<h3>Italian Chopsuey Dosa</h3>
+<p>₹200</p>
+</div>
+
+<div class="menu-item"
+onclick="addDirectItem('Special Dosa',200)">
+<h3>Special Dosa</h3>
+<p>₹200</p>
+</div>
+
+<div class="menu-item"
+        onclick="addDirectItem('Mysore- Dosa',100)">
+            <h3>Mysore- Dosa</h3>
+            <p>₹100</p>
+        </div>
+
+        <div class="menu-item"
+        onclick="addDirectItem('Butter-Mysore Dosa',110)">
+            <h3>Butter-Mysore Dosa</h3>
+            <p>₹110</p>
+        </div>
+
+        <div class="menu-item"
+        onclick="addDirectItem('Cheese-Mysore dosa',130)">
+            <h3>Cheese-Mysore dosa</h3>
+            <p>₹130</p>
+        </div>
+
+        <div class="menu-item"
+        onclick="addDirectItem('Paneer-Mysore Dosa',120)">
+            <h3>Paneer-Mysore Dosa</h3>
+            <p>₹120</p>
+        </div>
+
+        <div class="menu-item"
+        onclick="addDirectItem('Ghotala dosa',200)">
+            <h3>Ghotala dosa</h3>
+            <p>₹200</p>
+        </div>
+
+        <div class="menu-item"
+        onclick="addDirectItem('Red-Ghotala Dosa',210)">
+            <h3>Red-Ghotala Dosa</h3>
+            <p>₹210</p>
+        </div>
+
+        <div class="menu-item"
+        onclick="addDirectItem('Matka- Mysore Dosa',250)">
+            <h3>Matka- Mysore Dosa</h3>
+            <p>₹250</p>
+        </div>
+
+
+</details>
+
+<!-- PAPER -->
+
+<details>
+
+<summary>Paper</summary>
+
+<div class="menu-item"
+onclick="addDirectItem('Paper',50)">
+<h3>Paper</h3>
+<p>₹50</p>
+</div>
+
+<div class="menu-item"
+onclick="addDirectItem('Cheese Paper',80)">
+<h3>Cheese Paper</h3>
+<p>₹80</p>
+</div>
+
+<div class="menu-item"
+onclick="addDirectItem('Baby Paper',50)">
+<h3>Baby Paper</h3>
+<p>₹50</p>
+</div>
+
+<div class="menu-item"
+onclick="addDirectItem('Cheese Garlic Paper',90)">
+<h3>Cheese Garlic Paper</h3>
+<p>₹90</p>
+</div>
+
+<div class="menu-item"
+onclick="addDirectItem('Garlic Paper',60)">
+<h3>Garlic Paper</h3>
+<p>₹60</p>
+</div>
+
+</details>
+
+<!-- PAV BHAJI -->
+
+<details>
+
+<summary>Pav Bhaji</summary>
+
+<div class="menu-item"
+onclick="addDirectItem('Pav Bhaji',80)">
+<h3>Pav Bhaji</h3>
+<p>₹80</p>
+</div>
+
+<div class="menu-item"
+onclick="addDirectItem('Butter Pav Bhaji',90)">
+<h3>Butter Pav Bhaji</h3>
+<p>₹90</p>
+</div>
+
+<div class="menu-item"
+onclick="addDirectItem('Cheese Pav Bhaji',100)">
+<h3>Cheese Pav Bhaji</h3>
+<p>₹100</p>
+</div>
+
+<div class="menu-item"
+onclick="addDirectItem('Special Pav Bhaji',120)">
+<h3>Special Pav Bhaji</h3>
+<p>₹120</p>
+</div>
+
+<div class="menu-item"
+onclick="addDirectItem('Extra Pav',5)">
+<h3>Extra Pav</h3>
+<p>₹5</p>
+</div>
+
+</details>
+
+<!-- DRINKS -->
+
+<details>
+
+<summary>Drinks</summary>
+
+<div class="menu-item"
+onclick="addDirectItem('Thums Up',20)">
+<h3>Thums Up</h3>
+<p>₹20</p>
+</div>
+
+<div class="menu-item"
+onclick="addDirectItem('Maaza',20)">
+<h3>Maaza</h3>
+<p>₹20</p>
+</div>
+
+<div class="menu-item"
+onclick="addDirectItem('Sprite',20)">
+<h3>Sprite</h3>
+<p>₹20</p>
+</div>
+
+<div class="menu-item"
+onclick="addDirectItem('Chaas',10)">
+<h3>Chaas</h3>
+<p>₹10</p>
+</div>
+
+</details>
+
+</div>
+
+<!-- BILL TABLE -->
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Item</th>
+<th>Qty</th>
+<th>Price</th>
+<th>Total</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="billBody"></tbody>
+
+</table>
+
+<!-- TOTAL -->
+
+<div class="grand-total">
+
+Grand Total :
+₹<span id="grandTotal">0</span>
+
+</div>
+
+<!-- BUTTONS -->
+
+<div class="bottom-buttons">
+
+<button onclick="saveBill()"
+class="save-btn">
+
+Save Bill
+
+</button>
+
+<a href="history.html">
+
+<button class="history-btn">
+
+View History
+
+</button>
+
+</a>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

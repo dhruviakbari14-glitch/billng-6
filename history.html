@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Bill History</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    padding:20px;
+    background:#f4f4f4;
+}
+
+.bill{
+    background:white;
+    padding:15px;
+    margin-bottom:20px;
+    border-radius:10px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+h2{
+    margin-bottom:10px;
+}
+
+.back-btn{
+    padding:12px 20px;
+    background:green;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.clear-btn{
+    padding:12px 20px;
+    background:red;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    margin-left:10px;
+    font-size:16px;
+}
+
+.add-btn{
+    padding:10px 15px;
+    background:red;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    margin-top:10px;
+    margin-right:10px;
+}
+
+.paid-btn{
+    padding:10px 15px;
+    background:green;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+ul{
+    padding-left:20px;
+}
+
+li{
+    margin-bottom:8px;
+}
+
+.total-box{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    margin-top:20px;
+}
+
+@media(max-width:768px){
+
+    body{
+        padding:10px;
+    }
+
+    .back-btn,
+    .clear-btn{
+        width:100%;
+        margin-bottom:10px;
+        margin-left:0;
+    }
+
+    .bill{
+        padding:12px;
+    }
+
+    .add-btn,
+    .paid-btn{
+        width:100%;
+        margin-top:10px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Today's Saved Bills</h1>
+
+<a href="index.html">
+
+<button class="back-btn">
+
+Back To Billing
+
+</button>
+
+</a>
+
+<button onclick="clearHistory()"
+class="clear-btn">
+
+Clear History
+
+</button>
+
+<br><br>
+
+<div id="history"></div>
+
+<script>
+
+/* GET SAVED BILLS */
+
+let bills =
+JSON.parse(localStorage.getItem(
+"restaurantBills")) || [];
+
+let historyDiv =
+document.getElementById("history");
+
+if(bills.length === 0){
+
+    historyDiv.innerHTML =
+    "<h2>No Bills Found</h2>";
+
+}else{
+
+    let totalSales = 0;
+
+    /* NEW BILL UPER */
+
+    for(let i = bills.length - 1; i >= 0; i--){
+
+        let bill = bills[i];
+
+        let billDate =
+        new Date(bill.date)
+        .toLocaleDateString('en-GB');
+
+        let billTime =
+        new Date(bill.date)
+        .toLocaleTimeString('en-IN');
+
+        totalSales += Number(bill.total);
+
+        let html = `
+        <div class="bill">
+
+            <h2>
+            Bill ${i + 1}
+            </h2>
+
+            <p>
+                <b>Table No:</b>
+                ${bill.table || "-"}
+            </p>
+
+            <p>
+                <b>Date:</b>
+                ${billDate}
+            </p>
+
+            <p>
+                <b>Time:</b>
+                ${billTime}
+            </p>
+
+            <ul>
+        `;
+
+        for(let item in bill.items){
+
+            html += `
+            <li>
+
+                ${item}
+
+                -
+
+                Qty :
+                ${bill.items[item].qty}
+
+                -
+
+                ₹${bill.items[item].total}
+
+            </li>
+            `;
+        }
+
+        html += `
+
+            </ul>
+
+            <h3>
+
+                Total : ₹${bill.total}
+
+            </h3>
+
+            <button
+            class="add-btn"
+            onclick="addAgain(${i})">
+
+            Add More
+
+            </button>
+
+            <button
+            class="paid-btn"
+            onclick="markPaid(${i})">
+
+            ${bill.paid ? 'Paid ✅' : 'Mark Paid'}
+
+            </button>
+
+        </div>
+        `;
+
+        historyDiv.innerHTML += html;
+    }
+
+    historyDiv.innerHTML += `
+
+    <div class="total-box">
+
+        <h2 style="color:green;">
+
+            Total Sales :
+            ₹${totalSales}
+
+        </h2>
+
+    </div>
+
+    `;
+}
+
+/* CLEAR HISTORY */
+
+function clearHistory(){
+
+    localStorage.removeItem(
+    "restaurantBills"
+    );
+
+    location.reload();
+}
+
+/* ADD MORE */
+
+function addAgain(index){
+
+    let bills =
+    JSON.parse(localStorage.getItem(
+    "restaurantBills")) || [];
+
+    let selectedBill =
+    bills[index];
+
+    /* SAVE OLD ITEMS */
+
+    localStorage.setItem(
+
+    "currentBill",
+
+    JSON.stringify(
+    selectedBill.items
+    )
+
+    );
+
+    /* SAVE TABLE */
+
+    localStorage.setItem(
+
+    "currentTable",
+
+    selectedBill.table
+
+    );
+
+    /* SAVE INDEX */
+
+    localStorage.setItem(
+    "editIndex",
+    index
+    );
+
+    window.location.href =
+    "index.html";
+}
+
+/* MARK PAID */
+
+function markPaid(index){
+
+    let bills =
+    JSON.parse(localStorage.getItem(
+    "restaurantBills")) || [];
+
+    bills[index].paid = true;
+
+    localStorage.setItem(
+    "restaurantBills",
+    JSON.stringify(bills)
+    );
+
+    location.reload();
+}
+
+</script>
+
+</body>
+</html>
